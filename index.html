@@ -157,22 +157,6 @@
       .bottom-space {
         height: 60px;
       }
-
-      .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        width: 100%;
-        background-color: white;
-        display: flex;
-        justify-content: space-around;
-        padding: 10px 0;
-        box-shadow: 0 -1px 5px rgba(0,0,0,0.1);
-      }
-
-      .bottom-nav span {
-        font-size: 22px;
-        cursor: pointer;
-      }
     </style>
   </head>
   <body>
@@ -180,7 +164,7 @@
     <!-- HEADER -->
     <div class="header">
       <span>☰</span>
-      <img src="icon-192.png" alt="Busy Balance" style="height: 35px; border-radius: 8px;">
+      <img src="icon-512.png" alt="Busy Balance" style="height: 60px; border-radius: 8px;">
       <div style="display:flex; gap:10px;">
         <span>🔔</span>
         <span>👤</span>
@@ -189,7 +173,7 @@
 
     <!-- BANNER IMAGE AREA -->
     <div class="banner">
-      <h4>Hello, Busy One! 👋</h4>
+      <h4>Hello, Busy One! </h4>
       <p>Take a breath. Let's balance your day.</p>
     </div>
 
@@ -201,7 +185,7 @@
 
     <!-- CALENDAR -->
     <div class="calendar">
-      <div class="cal-title">📅 March 2026</div>
+      <div class="cal-title"> March 2026</div>
       <div class="cal-grid">
         <div class="day-name">Sun</div>
         <div class="day-name">Mon</div>
@@ -222,21 +206,12 @@
 
     <!-- TASK SECTION -->
     <div class="task-section">
-      <h6>✅ My Tasks</h6>
-      <input type="text" id="taskInput" placeholder="Enter a task..." />
-      <button onclick="addTask()">Add Task</button>
+      <h6>✅ My Plans for today</h6>
+      <input type="text" id="taskInput" placeholder="Add new plans.." />
+      <button onclick="addTask()">Add Plan</button>
       <ul id="taskList"></ul>
     </div>
 
-    <div class="bottom-space"></div>
-
-    <!-- BOTTOM NAV -->
-    <div class="bottom-nav">
-      <span>🏠</span>
-      <span>📅</span>
-      <span>✅</span>
-      <span>💡</span>
-    </div>
 
     <script>
       const taskList = document.getElementById("taskList");
