@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -139,6 +139,7 @@
         border-bottom: 1px solid #eee;
         font-size: 14px;
       }
+
       ul li button {
         background: none;
         border: none;
@@ -146,8 +147,8 @@
         cursor: pointer;
         width: auto;
         padding: 0;
+        font-size: 10px;
       }
-
 
       .done span {
         text-decoration: line-through;
@@ -197,7 +198,7 @@
 
         <div></div><div></div><div></div><div></div><div></div><div></div><div>1</div>
         <div>2</div><div>3</div><div>4</div><div class="today">5</div><div>6</div><div>7</div><div>8</div>
-        <div class="today">9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div>
+        <div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div>
         <div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div>
         <div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div><div>29</div>
         <div>30</div><div>31</div>
@@ -214,21 +215,56 @@
 
 
     <script>
-      const taskList = document.getElementById("taskList");
+      // show saved plans when page opens
+      window.onload = function() {
+        renderTasks();
+      }
 
       function addTask() {
-        const input = document.getElementById("taskInput");
-        const task = input.value.trim();
+        var input = document.getElementById("taskInput");
+        var task = input.value.trim();
 
         if (task) {
-          const li = document.createElement("li");
+          // get existing tasks from localStorage
+          var tasks = JSON.parse(localStorage.getItem("plans") || "[]");
+
+          // add new task to the list
+          tasks.push(task);
+
+          // save back to localStorage
+          localStorage.setItem("plans", JSON.stringify(tasks));
+
+          input.value = "";
+          renderTasks();
+        }
+      }
+
+      function deleteTask(index) {
+        var tasks = JSON.parse(localStorage.getItem("plans") || "[]");
+
+        // remove task at this position
+        tasks.splice(index, 1);
+
+        // save updated list
+        localStorage.setItem("plans", JSON.stringify(tasks));
+
+        renderTasks();
+      }
+
+      // read localStorage and show all tasks on screen
+      function renderTasks() {
+        var tasks = JSON.parse(localStorage.getItem("plans") || "[]");
+        var taskList = document.getElementById("taskList");
+        taskList.innerHTML = "";
+
+        for (var i = 0; i < tasks.length; i++) {
+          var li = document.createElement("li");
 
           li.innerHTML =
-            '<span>' + task + '</span>' +
-            '<button onclick="this.parentElement.remove()">X</button>';
+            '<span>' + tasks[i] + '</span>' +
+            '<button onclick="deleteTask(' + i + ')">X</button>';
 
           taskList.appendChild(li);
-          input.value = "";
         }
       }
 
