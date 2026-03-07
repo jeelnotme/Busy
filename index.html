@@ -140,14 +140,16 @@
         font-size: 14px;
       }
 
-      ul li button {
-        background: none;
-        border: none;
-        color: red;
-        cursor: pointer;
-        width: auto;
-        padding: 0;
-      }
+      .add-btn {
+  width: 100%;
+  padding: 8px;
+  background-color: #4e6d4b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
 
       .done span {
         text-decoration: line-through;
@@ -208,7 +210,7 @@
     <div class="task-section">
       <h6>✅ My Plans for today</h6>
       <input type="text" id="taskInput" placeholder="Add new plans.." />
-      <button onclick="addTask()">Add Plan</button>
+      <button class="add-btn" onclick="addTask()">Add Plan</button>
       <ul id="taskList"></ul>
     </div>
 
